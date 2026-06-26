@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConsultLink 顧問媒合平台</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260626-match-fix">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ConsultLink 首頁">
+      <span class="brand-mark">CL</span>
+      <span>
+        <strong>ConsultLink</strong>
+        <small>顧問媒合平台</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#match" data-visible-role="client">智慧配對</a>
+      <a href="#search" data-visible-role="client">顧問搜尋</a>
+      <a href="#consultant" data-visible-role="consultant">顧問後台</a>
+      <a href="#admin" data-visible-role="admin">管理後台</a>
+    </nav>
+    <div class="session-box" aria-label="登入狀態">
+      <span id="sessionLabel">尚未登入</span>
+      <button id="logoutButton" type="button" hidden>登出</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Professional Consulting Marketplace</p>
+        <h1>找到最適合你的專業顧問</h1>
+        <p>
+          從商業策略、財務規劃、品牌行銷到數位轉型，ConsultLink 協助你快速說明需求、
+          比較顧問專長，並完成線上預約。
+        </p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#match" data-visible-role="client">開始智慧配對</a>
+          <a class="primary-link" href="#consultant" data-visible-role="consultant">前往顧問後台</a>
+          <a class="primary-link" href="#admin" data-visible-role="admin">前往管理後台</a>
+        </div>
+      </div>
+      <div class="system-panel" aria-label="平台特色">
+        <form id="loginForm" class="login-panel">
+          <h2>角色登入</h2>
+          <label>登入角色
+            <select name="role" id="loginRole">
+              <option value="client">客戶</option>
+              <option value="consultant">顧問</option>
+              <option value="admin">管理員</option>
+            </select>
+          </label>
+          <label>帳號
+            <input name="email" id="loginEmail" placeholder="請輸入 Email" autocomplete="username" required>
+          </label>
+          <label>密碼
+            <input name="password" id="loginPassword" type="password" placeholder="請輸入密碼" autocomplete="current-password" required>
+          </label>
+          <button type="submit">登入系統</button>
+          <p id="loginMessage" class="status-message" role="status"></p>
+        </form>
+        <div id="workspacePanel" class="workspace-panel" hidden>
+          <p class="eyebrow">Workspace</p>
+          <h2 id="workspaceTitle">歡迎回來</h2>
+          <p id="workspaceDescription">請選擇你的工作項目。</p>
+          <a id="workspaceLink" class="primary-link" href="#match">進入工作區</a>
+        </div>
+        <div class="flow-step">
+          <span>01</span>
+          <strong>需求整理</strong>
+          <p>以問題描述、產業情境與預算條件建立諮詢方向</p>
+        </div>
+        <div class="flow-step">
+          <span>02</span>
+          <strong>顧問媒合</strong>
+          <p>依照專長、評分與案件經驗推薦合適人選</p>
+        </div>
+        <div class="flow-step">
+          <span>03</span>
+          <strong>預約管理</strong>
+          <p>整合預約、付款、通知與後台追蹤流程</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-band" aria-label="平台指標" data-visible-role="admin">
+      <div>
+        <strong id="metricUsers">-</strong>
+        <span>註冊使用者</span>
+      </div>
+      <div>
+        <strong id="metricConsultants">-</strong>
+        <span>審核通過顧問</span>
+      </div>
+      <div>
+        <strong id="metricBookings">-</strong>
+        <span>預約紀錄</span>
+      </div>
+      <div>
+        <strong id="metricRevenue">-</strong>
+        <span>已付款金額</span>
+      </div>
+    </section>
+
+    <section id="match" class="section two-column" data-visible-role="client">
+      <div>
+        <p class="eyebrow">Smart Consultant Matching</p>
+        <h2>輸入需求，取得顧問推薦</h2>
+        <p class="section-intro">
+          告訴我們你目前遇到的問題，系統會依照需求內容、顧問專長、評分與服務經驗排序推薦。
+        </p>
+        <form id="matchForm" class="tool-panel">
+          <label for="needInput">我的需求</label>
+          <textarea id="needInput" rows="7">我想替咖啡品牌規劃社群行銷與會員回購，也需要確認成本和現金流是否健康。</textarea>
+          <button type="submit">取得推薦</button>
+          <p id="matchMessage" class="status-message" role="status"></p>
+        </form>
+      </div>
+      <div id="matchResults" class="result-stack" aria-live="polite"></div>
+    </section>
+
+    <section id="search" class="section" data-visible-role="client">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Consultant Marketplace</p>
+          <h2>顧問搜尋與預約</h2>
+        </div>
+        <form id="filterForm" class="filters">
+          <input id="keywordInput" type="search" placeholder="搜尋專長、姓名或描述">
+          <select id="categoryInput" aria-label="領域">
+            <option value="">全部領域</option>
+            <option>商業策略</option>
+            <option>財務規劃</option>
+            <option>行銷品牌</option>
+            <option>數位轉型</option>
+          </select>
+          <button type="submit">搜尋</button>
+        </form>
+      </div>
+      <div id="consultantGrid" class="consultant-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="booking" class="section booking-layout" data-visible-role="client">
+      <div>
+        <p class="eyebrow">Booking</p>
+        <h2>建立諮詢預約</h2>
+        <p class="section-intro">
+          選擇顧問、時間與諮詢形式後即可完成預約，系統會寄送確認通知與行前提醒。
+        </p>
+      </div>
+      <form id="bookingForm" class="tool-panel">
+        <div class="form-grid">
+          <label>客戶 Email
+            <input name="client_email" id="bookingClientEmail" value="client@consultlink.demo" required>
+          </label>
+          <label>顧問
+            <select name="consultant_id" id="bookingConsultant" required></select>
+          </label>
+          <label>諮詢日期時間
+            <input name="scheduled_at" type="datetime-local" value="2026-07-05T14:00" required>
+          </label>
+          <label>諮詢長度
+            <select name="duration_minutes">
+              <option value="60">60 分鐘</option>
+              <option value="90">90 分鐘</option>
+              <option value="120">120 分鐘</option>
+            </select>
+          </label>
+          <label>形式
+            <select name="meeting_type">
+              <option value="video">線上視訊</option>
+              <option value="onsite">實體諮詢</option>
+            </select>
+          </label>
+          <label>諮詢主題
+            <input name="topic" value="品牌成長與營運健檢" required>
+          </label>
+        </div>
+        <button type="submit">付款並建立預約</button>
+        <p id="bookingMessage" class="status-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="consultant" class="section dashboard-section" data-visible-role="consultant">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Consultant Dashboard</p>
+          <h2>顧問後台</h2>
+        </div>
+        <select id="dashboardConsultant" aria-label="選擇顧問"></select>
+      </div>
+      <div id="consultantDashboard" class="dashboard-grid"></div>
+    </section>
+
+    <section id="admin" class="section admin-section" data-visible-role="admin">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Admin Console</p>
+          <h2>管理員後台</h2>
+        </div>
+        <form id="globalSearchForm" class="filters">
+          <input id="globalSearchInput" type="search" placeholder="全站搜尋，例如：行銷、預約、AI">
+          <button type="submit">搜尋</button>
+        </form>
+      </div>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h3>近期預約</h3>
+          <div id="recentBookings" class="table-list"></div>
+        </div>
+        <div class="admin-card">
+          <h3>使用者管理</h3>
+          <div id="userList" class="table-list"></div>
+        </div>
+        <div class="admin-card">
+          <h3>定時郵件</h3>
+          <div id="emailJobs" class="table-list"></div>
+        </div>
+        <div class="admin-card">
+          <h3>全站搜尋結果</h3>
+          <div id="searchResults" class="table-list empty">輸入關鍵字後顯示結果</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="consultantCardTemplate">
+    <article class="consultant-card">
+      <div class="avatar" aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="card-title-row">
+          <h3></h3>
+          <span class="rating"></span>
+        </div>
+        <p class="title"></p>
+        <p class="bio"></p>
+        <div class="tags"></div>
+        <div class="card-footer">
+          <strong class="rate"></strong>
+          <a href="#booking">預約</a>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/static/app.js?v=20260626-match-fix"></script>
+</body>
+</html>
